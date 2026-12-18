@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/estilo.css">
+<title>Visita 3D | Joel Ferre Estudio</title>
+<meta name="description" content="Recorre en 3D la vivienda que estamos proyectando para ti.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Joel Ferre Estudio">
+<meta property="og:title" content="Visita 3D | Joel Ferre Estudio">
+<meta property="og:description" content="Recorre en 3D la vivienda que estamos proyectando para ti.">
+<meta property="og:url" content="https://joelferre.com/">
+<meta property="og:image" content="https://joelferre.com/img/og-antiguo-local-a-vivienda-salon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.entrada{max-width:34rem}
+.entrada form{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin-top:1.5rem}
+.entrada .campo{flex:1 1 14rem;margin:0}
+.entrada label{display:block;margin-bottom:.4rem}
+#err{color:#a02c2c;margin-top:.8rem}
+.visita-foto img{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="cabecera">
+<a class="marca" href="https://joelferreestudio.com/" aria-label="Joel Ferre Estudio, web del estudio"><svg class="logo" viewBox="30 108 836 717" aria-hidden="true" focusable="false"><path fill="currentColor" d="M455 108v427c0 190-75 289-214 289C131 824 60 760 30 646h53c32 89 92 133 158 133 109 0 166-79 166-244V108zM488 108h378v44H536v288h201v44H536v322h-48z"/><path class="logo-raya" d="M567 778h299v28H567z"/></svg><span>Joel Ferre Estudio</span></a>
+<nav aria-label="Principal"><ul><li><a href="https://joelferreestudio.com/proyectos.html">Proyectos</a></li><li><a href="https://joelferreestudio.com/contacto.html">Contacto</a></li></ul></nav>
+</header>
+<main id="contenido">
+<div class="titular">
+<div>
+<h1>Visita 3D</h1>
+<p>Recorre por dentro la vivienda que estamos proyectando para ti, desde el móvil o el ordenador.</p>
+</div>
+<div class="entrada">
+<p>Lo más fácil es abrir el enlace que te hemos enviado. Si solo tienes el nombre de la visita, escríbelo aquí. Dentro te pedirá el código.</p>
+<form id="ir" novalidate>
+<div class="campo"><label for="nombre">Nombre de la visita</label><input id="nombre" name="nombre" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="por ejemplo, casa-ejemplo"></div>
+<button class="boton" type="submit">Entrar</button>
+</form>
+<p id="err" role="status" hidden>Escribe el nombre de la visita tal como te lo hemos enviado.</p>
+</div>
+</div>
+<figure class="visita-foto"><picture><source type="image/avif" srcset="img/antiguo-local-a-vivienda-salon-800.avif 800w, img/antiguo-local-a-vivienda-salon-1600.avif 1600w" sizes="100vw"><img src="img/antiguo-local-a-vivienda-salon-1600.webp" srcset="img/antiguo-local-a-vivienda-salon-800.webp 800w, img/antiguo-local-a-vivienda-salon-1600.webp 1600w" sizes="100vw" width="2752" height="1536" alt="Render del salón comedor con mesa redonda, techo inclinado y salida a la terraza" decoding="async"></picture></figure>
+<section class="cierre">
+<h2>¿Tienes alguna duda?</h2>
+<p>Si el enlace no se abre o has perdido el código, escríbenos y te lo volvemos a mandar.</p>
+<p class="acciones"><a class="boton" href="https://joelferreestudio.com/contacto.html">Escribir al estudio</a> <a class="enlace" href="tel:+34664197230">664 197 230</a></p>
+</section>
+</main>
+<footer class="pie">
+<div class="pie-datos">
+<p class="pie-nombre">Joel Ferre Estudio</p>
+<address>C. Virgen de la Misericordia, 38<br>03450 Banyeres de Mariola, Alicante</address>
+<p><a href="tel:+34664197230">664 197 230</a><br><a href="mailto:joelferreestudio@gmail.com">joelferreestudio@gmail.com</a></p>
+</div>
+<ul class="pie-legal"><li><a href="https://joelferreestudio.com/aviso-legal.html">Aviso legal</a></li><li><a href="https://joelferreestudio.com/privacidad.html">Privacidad</a></li></ul>
+</footer>
+<script>
+document.getElementById('ir').addEventListener('submit',function(ev){ev.preventDefault();
+var n=document.getElementById('nombre').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+var e=document.getElementById('err'); if(!n){e.hidden=false;return;} location.href='/'+n+'/';});
+</script>
+</body>
+</html>
