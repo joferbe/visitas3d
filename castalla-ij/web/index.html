@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Visita a la vivienda</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light;--verde:#8eb1a9;--oscuro:#24302d;--papel:#f3f1ec;--tinta:#3f3f3c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--oscuro);color:var(--papel);font:16px/1.5 "Century Gothic","Questrial","URW Gothic",Futura,"Trebuchet MS",sans-serif;overflow:hidden}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0;opacity:0;transition:opacity 1.1s}
+#lienzo:active{cursor:grabbing}.dentro #lienzo{opacity:1}
+#puerta{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--papel);color:var(--tinta);transition:opacity .9s,visibility .9s;z-index:3}
+.dentro #puerta{opacity:0;visibility:hidden}
+#foto{background:#b9a88f url(portada.webp) center/cover}
+#caja{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vw,88px);overflow:auto}
+#caja img{width:170px;height:auto;margin-bottom:clamp(24px,7vh,72px)}
+h1{font-size:clamp(30px,3.6vw,48px);line-height:1.08;font-weight:400;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 26px;max-width:38ch}label{display:block;font-size:14px;margin-bottom:8px}
+input{width:100%;max-width:340px;height:54px;font:inherit;font-size:20px;letter-spacing:.08em;text-transform:uppercase;border:0;border-bottom:2px solid var(--tinta);background:transparent;color:inherit;border-radius:0;padding:0 2px}
+input:focus{outline:0;border-color:#4f7a70}input::placeholder{opacity:.35}
+form button{display:block;margin-top:24px;height:52px;padding:0 30px;border:0;background:var(--oscuro);color:#fff;font:inherit;cursor:pointer}
+form button:hover{background:#3b4f49}form button:disabled{opacity:.55;cursor:progress}
+#aviso{min-height:3em;margin:18px 0 0;font-size:15px}
+#riel{height:2px;max-width:340px;background:#dcd8cf;margin-top:22px}#barra{height:100%;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+#vistas{position:fixed;left:16px;right:16px;bottom:18px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+#vistas button,#completa{pointer-events:auto;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(24,32,30,.62);color:#fff;font:inherit;font-size:15px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#vistas button:hover,#completa:hover{background:rgba(24,32,30,.85)}
+#completa{position:fixed;top:16px;right:16px}
+#vistas button[aria-pressed=true]{background:#4f7a70}#lienzo.fichas{cursor:help}
+#ficha{position:fixed;right:16px;bottom:var(--bot,78px);max-height:calc(100vh - var(--bot,78px) - 16px);overflow:auto;width:min(340px,calc(100vw - 32px));display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px;padding:14px 40px 14px 14px;border-radius:16px;background:rgba(24,32,30,.8);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#ficha[hidden]{display:none}#ficha canvas{grid-row:span 5;width:76px;height:76px;border-radius:10px}
+#ficha h2{margin:0;font-size:18px;font-weight:400;line-height:1.25}#ficha p{margin:0;font-size:14px;max-width:none}#fdonde{opacity:.75}
+#fobra{font-size:12.5px!important;color:#bfe0d6}#fobra.deco{color:#e6cfa6}#fnota{font-size:12px!important;opacity:.6;margin-top:4px!important}
+#ficha.corta{grid-template-columns:1fr;padding-right:40px}#ficha.corta :is(canvas,h2,#fdonde,#fobra,#fnota){display:none}
+#fcerrar{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#fff;font:inherit;font-size:20px;cursor:pointer}#fcerrar:hover{background:rgba(255,255,255,.12)}
+#ayuda{position:fixed;left:50%;top:16px;transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:22px;background:rgba(24,32,30,.62);color:#fff;font-size:14px;transition:opacity .8s;pointer-events:none;width:max-content;max-width:min(420px,calc(100vw - 32px));text-align:center}
+#ayuda.fuera{opacity:0}.raton,.mando{display:none}@media(pointer:fine){.raton{display:inline}}@media(pointer:coarse){.mando{display:inline}}
+#plano{position:fixed;left:16px;top:16px;width:200px;padding:6px;border-radius:14px;background:rgba(24,32,30,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#plano canvas{display:block;width:100%;height:auto;border-radius:9px;cursor:pointer}
+body:not(.dentro) :is(#vistas,#completa,#ayuda,#plano,#ficha,#guia){visibility:hidden}
+#guia{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(12,16,15,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#guia .g{width:min(440px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:24px 24px 20px;border-radius:18px;background:rgba(24,32,30,.92);color:#fff}#guia h2{margin:0 0 14px;font-size:22px;font-weight:400}#guia dl{margin:0 0 20px;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:9px 16px;font-size:15px;line-height:1.35}#guia dt{color:#a9cbc2}#guia dd{margin:0}#guia button{width:100%;min-height:48px;border:0;border-radius:24px;background:#4f7a70;color:#fff;font:inherit;font-size:16px;cursor:pointer}@media(max-width:420px){#guia dl{grid-template-columns:1fr;gap:2px}#guia dd{margin-bottom:8px}}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+@media(max-width:760px){#ficha{left:8px;right:8px;width:auto}#plano{width:124px;left:8px;top:8px;padding:4px}#ayuda{top:auto;bottom:var(--bot,76px)}#puerta{grid-template-columns:none;grid-template-rows:38vh minmax(0,1fr)}#caja{justify-content:flex-start;padding:26px 22px}#caja img{width:128px;margin-bottom:22px}p{margin-bottom:18px}#completa{display:none}#vistas{gap:6px;left:8px;right:8px}#vistas button{padding:0 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body data-visita="castalla-ij">
+<canvas id="lienzo" tabindex="0" aria-label="Recorrido en 3D por la vivienda"></canvas>
+<div id="plano"><canvas role="img" aria-label="Plano con tu posición. Toca un punto del plano para ir allí."></canvas></div><aside id="ficha" hidden aria-live="polite"><canvas id="fmuestra" width="152" height="152" aria-hidden="true"></canvas><h2 id="ftitulo"></h2><p id="ftexto"></p><p id="fdonde"></p><p id="fobra"></p><p id="fnota"></p><button id="fcerrar" type="button" aria-label="Cerrar la ficha">×</button></aside><nav id="vistas" aria-label="Estancias"></nav><button id="completa" type="button">Pantalla completa</button>
+<p id="ayuda"><span class="raton">Arrastra para mirar. Haz clic en el suelo o usa las flechas para caminar.</span><span class="mando">Arrastra para mirar. Toca el suelo para caminar.</span></p>
+<main id="puerta"><div id="foto" role="img" aria-label="Salón de la vivienda"></div><div id="caja">
+<h1>Entra en tu casa antes de construirla</h1><p>Escribe el código que te hemos dado para abrir la visita.</p>
+<form id="entrada" autocomplete="off"><label for="codigo">Código de acceso</label><input id="codigo" name="codigo" placeholder="XXXX-XXXX-XXXX" maxlength="20" autocapitalize="characters" spellcheck="false" required>
+<div id="riel"><div id="barra"></div></div><button>Abrir la visita</button><p id="aviso" role="status"></p></form></div></main>
+<script type="module" src="visor.js">
+</script></body></html>
