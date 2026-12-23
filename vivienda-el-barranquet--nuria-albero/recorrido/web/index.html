@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recorrido · Tu casa en El Barranquet</title>
+<style>
+:root{--v:#8eb1a9;--t:#2b2b2b;--f:#f6f4ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Century Gothic",CenturyGothic,"URW Gothic","Avant Garde",Questrial,sans-serif;color:var(--t);background:var(--f);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;margin:0}
+.portada{height:100svh;display:grid;place-items:center;text-align:center;padding:8vw;background:#111;color:#fff;position:relative;overflow:hidden}
+.portada img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.portada>div{position:relative}
+.portada h1{font-size:clamp(28px,6vw,64px);letter-spacing:.04em;line-height:1.1}
+.portada p{font-size:clamp(14px,2vw,18px);letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin:1.4em 0 0}
+.baja{position:absolute;bottom:4svh;left:0;right:0;font-size:12px;letter-spacing:.25em;text-transform:uppercase;opacity:.8}
+.baja:after{content:"";display:block;width:1px;height:38px;background:#fff;margin:10px auto 0;animation:b 1.8s infinite}
+@keyframes b{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.tramo{position:relative}
+.pegado{position:sticky;top:0;height:100svh;overflow:hidden;background:#111}
+.pegado canvas{width:100%;height:100%;display:block}
+.rotulo{position:absolute;left:6vw;right:6vw;bottom:9svh;max-width:560px;color:#fff;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;text-shadow:0 1px 18px rgba(0,0,0,.55);pointer-events:none}
+.rotulo.ver{opacity:1;transform:none}
+.rotulo small{display:block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:.7em}
+.rotulo small:before{content:"";display:inline-block;width:34px;height:2px;background:var(--v);vertical-align:middle;margin-right:12px}
+.rotulo h2{font-size:clamp(26px,4.6vw,46px);line-height:1.12}
+.rotulo p{font-size:clamp(14px,1.7vw,17px);line-height:1.55;margin:.8em 0 0}
+.ia{position:absolute;inset:0;opacity:0;pointer-events:none;background:#111}
+.ia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ia .fd{display:none;filter:blur(26px) brightness(.55);transform:scale(1.12)}
+@media (orientation:portrait){.ia .fd{display:block}.ia .ft{object-fit:contain}}
+.sombra{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
+.barra{position:absolute;left:0;top:0;height:3px;background:var(--v);width:0}
+.carga{position:absolute;right:16px;top:14px;color:#fff;font-size:11px;letter-spacing:.15em;opacity:.7}
+section.hoja{padding:14svh 6vw;max-width:1180px;margin:auto}
+section.hoja h2{font-size:clamp(26px,4vw,42px);margin-bottom:.3em}
+section.hoja h2:before{content:"";display:block;width:46px;height:3px;background:var(--v);margin-bottom:22px}
+section.hoja>p{max-width:640px;line-height:1.65;color:#555}
+.planos{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:36px}
+.planos figure{margin:0;background:#fff;padding:14px;border:1px solid #e4e0d8}
+.planos img{width:100%;display:block}
+.planos figcaption{font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:12px 4px 2px}
+.cal{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:30px}
+.cal div{padding:20px 0;border-top:1px solid #d9d4ca}
+.cal h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#6f968d;margin-bottom:8px}
+.cal p{margin:0;line-height:1.55;font-size:15px}
+.nota{font-size:12.5px;color:#888;margin-top:28px;line-height:1.5}
+.planos img{cursor:zoom-in}
+.lupa{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.96);display:none;touch-action:none;overflow:hidden}
+.lupa.ver{display:block}
+.lupa img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+.lupa .cierra{position:absolute;right:14px;top:10px;z-index:2;width:44px;height:44px;border:0;background:none;color:#fff;font-size:34px;line-height:44px;cursor:pointer}
+.lupa .ayuda{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:#fff;opacity:.6;font-size:11px;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+.galeria{background:#f4f1ec;padding:12svh 0 6svh}.galeria .cab{max-width:760px;margin:0 auto 7svh;padding:0 8vw;text-align:center}.galeria figure{margin:0 0 6svh}.galeria img{display:block;width:100%;height:auto;cursor:zoom-in;background:#e7e2da}.galeria figcaption{font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 8vw 0;text-align:center}
+.mas{position:relative;min-height:88svh;display:grid;place-items:center;text-align:center;padding:12svh 8vw;background:#111;color:#fff;overflow:hidden}
+.mas img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:blur(2px);transform:scale(1.03)}
+.mas>div{position:relative;max-width:620px}
+.mas h2{font-size:clamp(30px,6vw,58px);line-height:1.1;letter-spacing:.02em}
+.mas p{font-size:clamp(15px,2vw,19px);line-height:1.55;opacity:.9;margin:1em 0 2.2em}
+.mas a{display:inline-block;padding:17px 34px;background:var(--v);color:#fff;text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:13px;border-radius:2px;transition:background .25s}
+.mas a:hover{background:#7a9e95}
+
+#puerta{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#111;color:#fff;padding:6vw}
+#puerta img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;filter:blur(3px);transform:scale(1.04)}
+#puerta form{position:relative;width:min(380px,100%);text-align:center}
+#puerta .logo{height:46px;opacity:.92;margin-bottom:26px}
+#puerta h1{font-size:clamp(30px,7vw,48px);letter-spacing:.03em}
+#puerta p{opacity:.85;margin:.8em 0 1.6em;line-height:1.5}
+#puerta input{width:100%;padding:15px 14px;font:inherit;font-size:18px;letter-spacing:.18em;text-align:center;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;border-radius:2px}
+#puerta button{margin-top:14px;width:100%;padding:16px;border:0;background:var(--v);color:#fff;font:inherit;font-size:13px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+#puerta button:disabled{opacity:.6}
+#puerta #avisa{min-height:1.4em;margin:14px 0 0;font-size:14px}
+body.cerrada{overflow:hidden}
+footer{background:#1c1c1c;color:#ddd;text-align:center;padding:12svh 6vw}
+footer img{height:54px;opacity:.9;margin-bottom:18px}
+footer a{display:inline-block;margin-top:22px;padding:14px 26px;border:1px solid var(--v);color:#fff;text-decoration:none;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px}
+</style></head><body data-cif="1">
+<div id="puerta"><picture><source media="(orientation:portrait)" srcset="puerta_v.webp?v=1798028190"><img class="fondo" src="puerta.webp?v=1798028190" alt=""></picture><form id="entra" autocomplete="off"><img src="logo.png" alt="Joel Ferre Estudio" class="logo"><h1>Tu casa</h1><p>Escribe el código que te hemos dado.</p><input id="cod" placeholder="XXXX-XXXX-XXXX" maxlength="20" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso" required><button>Entrar</button><p id="avisa" role="status"></p></form></div>
+
+<header class="portada"><picture><source media="(orientation:portrait)" data-cs="fv/a000.webp"><img class="fondo" data-c="f/a000.webp" alt=""></picture><div><h1>Tu casa</h1><p>El Barranquet · Así será por dentro</p></div><div class="baja">Desliza para entrar</div></header>
+
+<div class="tramo" data-pre="a" data-n="130" data-ia="{&quot;0&quot;: &quot;ia/a000.webp&quot;, &quot;129&quot;: &quot;ia/a129.webp&quot;}" data-iav="{&quot;0&quot;: &quot;ia/a000v.webp&quot;, &quot;129&quot;: &quot;ia/a129v.webp&quot;}">
+ <div class="pegado"><canvas></canvas><div class="ia"><img class="fd" alt=""><img class="ft" alt=""></div><div class="sombra"></div><div class="barra"></div><div class="carga"></div>
+  <div class="rotulo" data-de="0" data-a="0.3"><small>Acceso</small><h2>Tu entrada</h2><p>Entras desde la calle Juan XXIII y la escalera te sube directamente a casa.</p></div>
+  <div class="rotulo" data-de="0.38" data-a="0.62"><small>Acceso</small><h2>Subes a casa</h2><p>Mira arriba: el techo sigue a la misma cota que en toda la casa, así que el acceso, más bajo, gana altura. Los peldaños son del mismo porcelánico que pisarás en toda la vivienda.</p></div>
+  <div class="rotulo" data-de="0.72" data-a="1"><small>Acceso</small><h2>Ya estás en casa</h2><p>Arriba te recibe el vestíbulo, con armario empotrado y aseo. Al fondo ya asoma el salón.</p></div>
+ </div>
+</div>
+
+<div class="tramo" data-pre="b" data-n="140" data-ia="{&quot;0&quot;: &quot;ia/b000.webp&quot;, &quot;48&quot;: &quot;ia/b048.webp&quot;, &quot;139&quot;: &quot;ia/b139.webp&quot;}" data-iav="{&quot;0&quot;: &quot;ia/b000v.webp&quot;, &quot;48&quot;: &quot;ia/b048v.webp&quot;, &quot;139&quot;: &quot;ia/b139v.webp&quot;}">
+ <div class="pegado"><canvas></canvas><div class="ia"><img class="fd" alt=""><img class="ft" alt=""></div><div class="sombra"></div><div class="barra"></div><div class="carga"></div>
+  <div class="rotulo" data-de="0" data-a="0.24"><small>Zona de día</small><h2>Tu comedor</h2><p>Al llegar, la casa se abre: la mesa redonda queda entre la cocina y el salón, con la luz que entra desde la terraza.</p></div>
+  <div class="rotulo" data-de="0.32" data-a="0.56"><small>Zona de día</small><h2>Tu cocina</h2><p>Lineal contra la pared y con isla central: frentes de roble claro y encimera de piedra clara. La isla es también barra para desayunar.</p></div>
+  <div class="rotulo" data-de="0.7" data-a="1"><small>Zona de día</small><h2>Tu salón</h2><p>Sofá, butaca y la tele enfrente. A un lado, la terraza, tras grandes puertas correderas de vidrio.</p></div>
+ </div>
+</div>
+
+<section class="hoja"><h2>Planos de tu casa</h2><p>Toda la vivienda en una sola planta, a cota +2,20, sobre el acceso por la calle Juan XXIII.</p>
+ <div class="planos">
+<figure><img data-c="plano_1.webp" data-zoom="plano_1_zoom.webp" alt="Planta de la vivienda · Distribución y superficies" loading="lazy"><figcaption>Planta de la vivienda · Distribución y superficies</figcaption></figure>
+<figure><img data-c="plano_2.webp" data-zoom="plano_2_zoom.webp" alt="Planta de la vivienda · Cotas" loading="lazy"><figcaption>Planta de la vivienda · Cotas</figcaption></figure>
+</div>
+</section>
+
+<div class="tramo" data-pre="c" data-n="120" data-ia="{&quot;119&quot;: &quot;ia/c119.webp&quot;}" data-iav="{&quot;119&quot;: &quot;ia/c119v.webp&quot;}">
+ <div class="pegado"><canvas></canvas><div class="ia"><img class="fd" alt=""><img class="ft" alt=""></div><div class="sombra"></div><div class="barra"></div><div class="carga"></div>
+  <div class="rotulo" data-de="0" data-a="0.3"><small>Zona de noche</small><h2>Hacia tu dormitorio</h2><p>El pasillo reparte los dos dormitorios, el baño general y tu dormitorio.</p></div>
+  <div class="rotulo" data-de="0.42" data-a="0.64"><small>Zona de noche</small><h2>Tu vestidor</h2><p>Antes de llegar a la cama pasas junto al vestidor, con armarios a los dos lados.</p></div>
+  <div class="rotulo" data-de="0.74" data-a="1"><small>Zona de noche</small><h2>Tu dormitorio</h2><p>Amplio y tranquilo, con vestidor y baño propio con ducha.</p></div>
+ </div>
+</div>
+
+<section class="hoja"><h2>Memoria de calidades</h2><p>Acabados según el proyecto.</p>
+ <div class="cal">
+  <div><h3>Pavimento</h3><p>Gres porcelánico imitación piedra rojiza, en piezas de gran formato de 120 × 120 cm, en toda la vivienda.</p></div>
+  <div><h3>Baños y aseo</h3><p>El mismo porcelánico de gran formato en las paredes.</p></div>
+  <div><h3>Paredes y techos</h3><p>Pintura plástica texturizada en gris muy claro. Falso techo horizontal de placa de yeso a 3,00 m en todo el edificio; en el acceso, más bajo, la altura libre es mayor.</p></div>
+  <div><h3>Cocina</h3><p>Lineal con isla central. Frentes de roble claro y encimera de piedra clara.</p></div>
+  <div><h3>Carpintería exterior</h3><p>Gris antracita, con doble acristalamiento.</p></div>
+  <div><h3>Puertas de paso</h3><p>Lisas, lacadas en blanco, con manivela negra.</p></div>
+  <div><h3>Sanitarios y grifería</h3><p>Sanitarios blancos y grifería negra mate.</p></div>
+ </div>
+ <p class="nota">Los muebles y la decoración son orientativos.</p>
+</section>
+
+<section class="galeria"><div class="cab"><h2>Tu casa, en imágenes</h2><p>Así se verá cuando esté terminada. Toca cada imagen para verla en grande.</p></div>
+<figure><img data-c="render_1.webp" data-zoom="render_1_zoom.webp" alt="Salón" width="1920" height="1080" style="aspect-ratio:1920/1080"><figcaption>Salón</figcaption></figure>
+<figure><img data-c="render_2.webp" data-zoom="render_2_zoom.webp" alt="Cocina" width="1920" height="1080" style="aspect-ratio:1920/1080"><figcaption>Cocina</figcaption></figure>
+<figure><img data-c="render_3.webp" data-zoom="render_3_zoom.webp" alt="Comedor" width="1920" height="1080" style="aspect-ratio:1920/1080"><figcaption>Comedor</figcaption></figure>
+<figure><img data-c="render_4.webp" data-zoom="render_4_zoom.webp" alt="Dormitorio principal" width="1920" height="1080" style="aspect-ratio:1920/1080"><figcaption>Dormitorio principal</figcaption></figure>
+<figure><img data-c="render_5.webp" data-zoom="render_5_zoom.webp" alt="Baño" width="1920" height="1080" style="aspect-ratio:1920/1080"><figcaption>Baño</figcaption></figure>
+<figure><img data-c="render_6.webp" data-zoom="render_6_zoom.webp" alt="Terraza" width="1920" height="1080" style="aspect-ratio:1920/1080"><figcaption>Terraza</figcaption></figure>
+</section>
+
+<section class="mas"><picture><source media="(orientation:portrait)" data-cs="fv/a000.webp"><img class="fondo" data-c="f/a000.webp" alt="" loading="lazy"></picture><div><h2>¿Tienes ganas de más?</h2><p>Recorre la casa a tu aire, como si ya estuvieras dentro.</p><a href="../../web/index.html?v=1798028190">Entra aquí</a></div></section>
+
+<footer><img src="logo.png" alt="Joel Ferre Estudio" onerror="this.remove()"><div>Joel Ferre Estudio · Arquitectura</div></footer>
+
+<div class="lupa"><img alt=""><button class="cierra" aria-label="Cerrar">×</button><div class="ayuda">Pellizca o toca dos veces para ampliar</div></div>
+<script>
+/* Con código, todo lo que enseña la casa está cifrado (nombre + '.bin'): se descifra aquí con la clave del código */
+const V=(()=>{ let K=null,ya; const cif=document.body.dataset.cif==='1', listo=new Promise(r=>ya=r), cache=new Map();
+  if(!cif)ya();
+  const url=u=>{ if(!cif)return Promise.resolve(u);
+    const baja=n=>fetch(u+'.bin?v=1798028190').then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer()})
+      .catch(x=>{ if(n<=0)throw x; return new Promise(r=>setTimeout(r,1500)).then(()=>baja(n-1)) });   // conexión lenta o cortada: se reintenta
+    if(!cache.has(u))cache.set(u,listo.then(()=>baja(3))
+      .then(b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12))})
+      .then(d=>URL.createObjectURL(new Blob([d],{type:'image/webp'}))));
+    cache.get(u).catch(()=>cache.delete(u));
+    return cache.get(u) };
+  /* mientras se descifra, la imagen no tiene src: se le pone uno transparente para que no salga el icono roto ni el texto alternativo */
+  const HUECO='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  if(cif)for(const g of document.querySelectorAll('img[data-c]'))if(!g.getAttribute('src'))g.src=HUECO;
+  listo.then(()=>{ for(const g of document.querySelectorAll('img[data-c]'))url(g.dataset.c).then(u=>{g.src=u;g.style.aspectRatio=''},()=>{});
+    for(const o of document.querySelectorAll('source[data-cs]'))url(o.dataset.cs).then(u=>o.srcset=u) });
+  return {url,pon:k=>{K=k;ya()}} })();
+/* Puerta: el código de la visita se pide aquí; si es bueno se guarda y la visita libre ya no lo pide */
+(()=>{
+  const P=document.getElementById('puerta'); if(!P)return; document.body.classList.add('cerrada');
+  const clave='v3d:'+new URL('../../',location.href).pathname, F=P.querySelector('form'), I=P.querySelector('#cod'), A=P.querySelector('#avisa'), B=P.querySelector('button');
+  const acceso=fetch('acceso.bin?v=1798028190').then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b));
+  async function vale(c){ const a=await acceso,l=c.toUpperCase().replace(/[^A-Z0-9]/g,''),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(l),'PBKDF2',false,['deriveKey']);
+    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:a.slice(0,16),iterations:600000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
+    try{await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(16,28)},k,a.slice(28));return k}catch(x){return null} }
+  const abre=(c,k)=>{ try{localStorage.setItem(clave,c)}catch(x){} V.pon(k); P.remove(); document.body.classList.remove('cerrada'); scrollTo(0,0); dispatchEvent(new Event('scroll')) };
+  F.addEventListener('submit',async e=>{ e.preventDefault(); B.disabled=true; A.textContent='Comprobando…';
+    if(!window.crypto||!crypto.subtle){ A.textContent='Abre este enlace con https:// para poder entrar.'; B.disabled=false; return }
+    let ok=null; try{ ok=await vale(I.value) }catch(x){}
+    if(ok) abre(I.value,ok); else { A.textContent='El código no es correcto. Revísalo y prueba otra vez.'; B.disabled=false } });
+  let g=null; try{g=localStorage.getItem(clave)}catch(x){}
+  if(g&&window.crypto&&crypto.subtle){ I.value=g; A.textContent='Abriendo…'; vale(g).then(ok=>ok?abre(g,ok):(A.textContent='')) }
+})();
+for(const T of document.querySelectorAll('.tramo')){
+  const n=+T.dataset.n,pre=T.dataset.pre,cv=T.querySelector('canvas'),cx=cv.getContext('2d'),im=[],rot=[...T.querySelectorAll('.rotulo')],barra=T.querySelector('.barra'),carga=T.querySelector('.carga');
+  T.style.height=`calc(100svh + ${n*(innerWidth<700?26:34)}px)`;
+  let listos=0,pedido=false,obj=0,sua=-1,corre=false,ult=0;
+  const vert=matchMedia('(orientation:portrait)').matches, src=i=>`${vert?'fv':'f'}/${pre}${String(i).padStart(3,'0')}.webp`;   // en vertical, fotogramas de 720x1280
+  const ok=g=>g&&g.complete&&g.naturalWidth;
+  // en vertical solo las fotos verticales: una apaisada en medio del móvil queda mal
+  const IA=JSON.parse((vert?T.dataset.iav:T.dataset.ia)||'{}'),hit=Object.keys(IA).map(Number),capa=T.querySelector('.ia'),fd=capa.querySelector('.fd'),ft=capa.querySelector('.ft');
+  for(const h of hit)V.url(IA[h]).then(u=>{new Image().src=u});                                          // las fotos de los hitos, cargadas de antemano
+  function ia(x){                                       // cerca de un hito, la foto pasada por IA se funde sobre el render
+    if(!hit.length)return; let h=hit[0]; for(const k of hit)if(Math.abs(k-x)<Math.abs(h-x))h=k;
+    const d=Math.abs(x-h),op=d<1.2?1:d<5?1-(d-1.2)/3.8:0;
+    if(op>0&&ft.dataset.h!=h){ft.dataset.h=h;V.url(IA[h]).then(u=>{if(ft.dataset.h==h)ft.src=fd.src=u})} capa.style.opacity=op.toFixed(3);
+  }
+  function cubre(g,al){ const W=cv.width,H=cv.height,e=Math.max(W/g.naturalWidth,H/g.naturalHeight),w=g.naturalWidth*e,h=g.naturalHeight*e; cx.globalAlpha=al; cx.drawImage(g,(W-w)/2,(H-h)/2,w,h) }
+  function pinta(x){                                    // x con decimales: funde el fotograma con el siguiente, sin saltos
+    const d=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d); if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cx.imageSmoothingQuality='high'}
+    let a=Math.floor(x),t=x-a,k=a; t=Math.min(1,Math.max(0,(t-.3)/.4)); t=t*t*(3-2*t);   // funde solo a mitad de camino: el resto del tiempo, foto entera y nítida
+    while(k>=0&&!ok(im[k]))k--;                       // si aún no ha llegado, el anterior que haya
+    if(k<0)return; cubre(im[k],1);
+    let b=a+1; while(b<n&&!ok(im[b]))b++;
+    if(b<n&&t>0){ if(b>a+1)t=(x-k)/(b-k); cubre(im[b],t) } cx.globalAlpha=1;
+  }
+  function anda(ts){                                    // el fotograma sigue al dedo con un poco de inercia
+    const dt=Math.min(64,ult?ts-ult:16); ult=ts;
+    sua = sua<0 ? obj : sua+(obj-sua)*(1-Math.pow(.84,dt/16.7));
+    if(Math.abs(obj-sua)<.002)sua=obj;
+    const x=sua*(n-1); barra.style.width=sua*100+'%'; ia(x);
+    if(sua!==obj){pinta(x);requestAnimationFrame(anda)} else {pinta(Math.round(x));corre=false;ult=0}   // al parar, un fotograma entero
+  }
+  function arranca(){ if(!corre){corre=true;requestAnimationFrame(anda)} }
+  function pide(){ if(pedido)return; pedido=true;
+    const orden=[...Array(n).keys()].sort((a,b)=>(a%4)-(b%4)||a-b);                // primero uno de cada cuatro: se puede bajar enseguida
+    let j=0; const sig=()=>{ if(j>=n)return; const i=orden[j++],g=new Image(); g.decoding='async'; g.onload=g.onerror=()=>{ listos++; carga.textContent=listos<n?Math.round(listos/n*100)+' %':''; if(!corre)pinta(sua<0?0:sua*(n-1)); sig()}; V.url(src(i)).then(u=>{g.src=u},()=>g.onerror()); im[i]=g };
+    for(let c=0;c<6;c++)sig();
+  }
+  function mira(){
+    const r=T.getBoundingClientRect(),rec=T.offsetHeight-innerHeight; if(r.top<innerHeight*2&&r.bottom>-innerHeight)pide();
+    obj=Math.min(1,Math.max(0,-r.top/rec));
+    for(const o of rot)o.classList.toggle('ver',r.top<innerHeight*.4&&r.bottom>innerHeight*.6&&obj>=+o.dataset.de-.001&&obj<=+o.dataset.a);
+    if(r.top<innerHeight&&r.bottom>0)arranca();
+  }
+  addEventListener('scroll',mira,{passive:true}); addEventListener('resize',()=>{mira();arranca()})   // en el móvil la barra de direcciones cambia el alto al bajar: no se rehace el lienzo si no cambia de tamaño; mira();
+}
+
+/* Planos: al pulsar se abren a pantalla completa; pellizco, rueda o doble toque para ampliar, arrastrar para moverse */
+(()=>{
+  const L=document.querySelector('.lupa'),I=L.querySelector('img'); let s=1,x=0,y=0,s0=1,min=1,pt=new Map(),ini=null,toque=0;
+  const pon=()=>{I.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+  const limita=()=>{ s=Math.min(Math.max(s,min),min*6); const w=I.naturalWidth*s,h=I.naturalHeight*s;
+    x = w<=innerWidth ? (innerWidth-w)/2 : Math.min(0,Math.max(innerWidth-w,x));
+    y = h<=innerHeight ? (innerHeight-h)/2 : Math.min(0,Math.max(innerHeight-h,y)) };
+  const encaja=()=>{ min=Math.min(innerWidth/I.naturalWidth,innerHeight/I.naturalHeight)*.96; s=min; x=y=0; limita(); pon() };
+  const zoomEn=(cx,cy,f)=>{ const n=Math.min(Math.max(s*f,min),min*6),k=n/s; x=cx-(cx-x)*k; y=cy-(cy-y)*k; s=n; limita(); pon() };
+  const abre=async g=>{ I.onload=encaja; I.src=g.dataset.zoom?await V.url(g.dataset.zoom):g.src; L.classList.add('ver'); document.body.style.overflow='hidden'; if(I.complete&&I.naturalWidth)encaja() };
+  const cierra=()=>{ L.classList.remove('ver'); document.body.style.overflow=''; pt.clear() };
+  for(const g of document.querySelectorAll('img[data-zoom]'))g.addEventListener('click',()=>abre(g));
+  L.querySelector('.cierra').addEventListener('click',cierra);
+  addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
+  L.addEventListener('wheel',e=>{e.preventDefault(); zoomEn(e.clientX,e.clientY,e.deltaY<0?1.2:1/1.2)},{passive:false});
+  L.addEventListener('dblclick',e=>zoomEn(e.clientX,e.clientY,s>min*1.5?min/s:3));
+  L.addEventListener('pointerdown',e=>{ if(e.target.closest('.cierra'))return; L.setPointerCapture(e.pointerId); pt.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pt.size===1){ ini={x,y,px:e.clientX,py:e.clientY,mov:false} }
+    if(pt.size===2){ const [a,b]=[...pt.values()]; ini={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s,x,y,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2} } });
+  L.addEventListener('pointermove',e=>{ if(!pt.has(e.pointerId))return; pt.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pt.size===2&&ini.d){ const [a,b]=[...pt.values()],cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,n=Math.min(Math.max(ini.s*Math.hypot(a[0]-b[0],a[1]-b[1])/ini.d,min),min*6),k=n/ini.s;
+      s=n; x=cx-(ini.cx-ini.x)*k; y=cy-(ini.cy-ini.y)*k; limita(); pon() }
+    else if(pt.size===1&&ini&&!ini.d){ const dx=e.clientX-ini.px,dy=e.clientY-ini.py; if(Math.abs(dx)+Math.abs(dy)>6)ini.mov=true; x=ini.x+dx; y=ini.y+dy; limita(); pon() } });
+  const suelta=e=>{ if(!pt.has(e.pointerId))return; pt.delete(e.pointerId);
+    if(pt.size===0&&ini&&!ini.d&&!ini.mov&&e.pointerType!=='mouse'){ const t=performance.now(); if(t-toque<320){zoomEn(e.clientX,e.clientY,s>min*1.5?min/s:3);toque=0} else toque=t }
+    if(pt.size===1){ const [a]=[...pt.values()]; ini={x,y,px:a[0],py:a[1],mov:true} } else if(pt.size===0) ini=null };
+  L.addEventListener('pointerup',suelta); L.addEventListener('pointercancel',suelta);
+  addEventListener('resize',()=>{if(L.classList.contains('ver'))encaja()});
+})();
+</script>
+</body></html>
